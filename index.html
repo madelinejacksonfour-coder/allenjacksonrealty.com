@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Allen Jackson Realty | Triad Realtor</title>
+  <style>
+    :root {
+      --primary: #0b3c5d; /* deep navy */
+      --accent: #f7931d; /* warm gold */
+      --light: #f5f7fb;
+      --text: #1f2933;
+      --muted: #6b7280;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text);
+      background-color: var(--light);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #020617, var(--primary));
+      color: var(--white);
+      padding: 1.25rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.6);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .brand-text span:first-child {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-text span:last-child {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #cbd5f5;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.1rem;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.22s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: var(--accent);
+      color: #111827;
+      font-weight: 600;
+      padding: 0.55rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(249, 250, 251, 0.12);
+    }
+
+    .nav-cta span.icon {
+      font-size: 1.05rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      border-radius: 999px;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top left, rgba(248, 181, 81, 0.2), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.18), transparent 50%),
+                  #020617;
+      color: var(--white);
+      padding: 3.75rem 1.5rem 3.25rem;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #e5e7eb;
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow span.badge {
+      padding: 0.1rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(248, 181, 81, 0.15);
+      color: #fed7aa;
+      border: 1px solid rgba(248, 181, 81, 0.6);
+      font-size: 0.7rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 3vw + 1.2rem, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 span.highlight {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #d1d5db;
+      max-width: 34rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #e5e7eb;
+    }
+
+    .hero-meta-item strong {
+      font-size: 0.85rem;
+      color: #fef3c7;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111827;
+      border-radius: 999px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.85);
+    }
+
+    .btn-primary span.icon {
+      font-size: 1.1rem;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #e5e7eb;
+      border-radius: 999px;
+      padding: 0.7rem 1.4rem;
+      font-weight: 500;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border: 1px solid rgba(148, 163, 184, 0.85);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+
+    .social-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.3rem;
+      margin-top: 1.2rem;
+      font-size: 0.82rem;
+      color: #9ca3af;
+    }
+
+    .social-proof span.label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      color: #e5e7eb;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, rgba(248, 250, 252, 0.08), transparent 60%),
+                  rgba(15, 23, 42, 0.9);
+      border-radius: 1.5rem;
+      padding: 1.4rem 1.4rem 1.6rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.95);
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .agent-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #111827;
+      border: 2px solid rgba(15, 23, 42, 0.9);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.95);
+    }
+
+    .agent-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .agent-meta strong {
+      font-size: 1rem;
+    }
+
+    .agent-meta span.tagline {
+      font-size: 0.82rem;
+      color: #e5e7eb;
+    }
+
+    .agent-meta span.affiliation {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #9ca3af;
+    }
+
+    .hero-card-body {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-card-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .metric {
+      padding: 0.7rem 0.75rem;
+      border-radius: 0.9rem;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      align-items: flex-start;
+    }
+
+    .metric span.label {
+      color: #9ca3af;
+    }
+
+    .metric span.value {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #f9fafb;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+    }
+
+    .hero-card-footer span.note {
+      color: #9ca3af;
+    }
+
+    .hero-card-footer .badge-secondary {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.7rem;
+      color: #e5e7eb;
+    }
+
+    .section {
+      padding: 3rem 1.5rem 2.5rem;
+    }
+
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1.2rem;
+      margin-bottom: 1.9rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111827;
+    }
+
+    .section-header p {
+      max-width: 32rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(255, 255, 255, 0.7);
+      color: #111827;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background-color: var(--white);
+      border-radius: 1.2rem;
+      padding: 1.25rem 1.35rem 1.35rem;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(248, 181, 81, 0.08), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+      pointer-events: none;
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .service-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .service-meta {
+      margin-top: 0.7rem;
+      font-size: 0.78rem;
+      color: #4b5563;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .service-meta span.area {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      color: #6b7280;
+    }
+
+    .service-meta span.detail {
+      color: #111827;
+      font-weight: 500;
+    }
+
+    .highlight-banner {
+      margin-top: 1.8rem;
+      padding: 1.1rem 1.2rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.98), #020617);
+      color: #e5e7eb;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.1rem;
+      justify-content: space-between;
+    }
+
+    .highlight-banner strong {
+      font-size: 0.95rem;
+    }
+
+    .highlight-banner span {
+      font-size: 0.85rem;
+      color: #d1d5db;
+    }
+
+    .highlight-banner a {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 181, 81, 0.9);
+      color: #fed7aa;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .about-copy {
+      font-size: 0.95rem;
+      color: #4b5563;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .about-copy strong {
+      color: #111827;
+    }
+
+    .list-checks {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.4rem 1.2rem;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .list-checks li::before {
+      content: '✔';
+      color: var(--accent);
+      margin-right: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .about-panel {
+      background-color: var(--white);
+      border-radius: 1.4rem;
+      padding: 1.25rem 1.3rem 1.3rem;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      font-size: 0.88rem;
+      color: #4b5563;
+    }
+
+    .about-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #6b7280;
+    }
+
+    .about-panel-header span.tag {
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background-color: #0b3c5d;
+      color: #e5e7eb;
+    }
+
+    .about-panel-highlight {
+      padding: 0.8rem 0.9rem;
+      border-radius: 1rem;
+      background: radial-gradient(circle at top left, rgba(248, 181, 81, 0.16), transparent 60%),
+                  #020617;
+      color: #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.86rem;
+    }
+
+    .about-panel-highlight strong {
+      color: #fef3c7;
+    }
+
+    .about-panel-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    .badge-inline {
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #4b5563;
+      background-color: #f9fafb;
+    }
+
+    .social-section {
+      background-color: #020617;
+      color: #e5e7eb;
+      padding: 2.6rem 1.5rem 2.4rem;
+    }
+
+    .social-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    .social-copy {
+      font-size: 0.95rem;
+      color: #d1d5db;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .handle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .handle-row span {
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .social-links {
+      display: grid;
+      gap: 0.7rem;
+      margin-top: 0.7rem;
+      font-size: 0.88rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 0.85rem;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .social-link-label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .social-link-label strong {
+      font-size: 0.9rem;
+    }
+
+    .social-link-label span {
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .social-link span.icon {
+      font-size: 1.1rem;
+    }
+
+    .social-note {
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .social-preview {
+      background: radial-gradient(circle at top left, rgba(248, 181, 81, 0.2), transparent 60%),
+                  rgba(15, 23, 42, 0.98);
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.2rem 1.3rem;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 1);
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .social-preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+    }
+
+    .social-preview-body {
+      padding: 0.8rem 0.85rem;
+      border-radius: 1.1rem;
+      background-color: rgba(15, 23, 42, 0.95);
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .social-preview-body strong {
+      font-size: 0.9rem;
+      color: #fef3c7;
+    }
+
+    .social-preview-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .contact-section {
+      padding: 2.8rem 1.5rem 3rem;
+      background-color: var(--white);
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .contact-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.4rem;
+      align-items: start;
+    }
+
+    .contact-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+
+    .contact-copy h2 {
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111827;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem 1.2rem;
+      margin-top: 0.8rem;
+      font-size: 0.88rem;
+    }
+
+    .contact-item span.label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #6b7280;
+    }
+
+    .contact-item span.value {
+      display: block;
+      margin-top: 0.1rem;
+      color: #111827;
+      font-weight: 500;
+    }
+
+    .contact-form {
+      background-color: #0b1220;
+      color: #e5e7eb;
+      border-radius: 1.4rem;
+      padding: 1.4rem 1.4rem 1.5rem;
+      border: 1px solid rgba(15, 23, 42, 0.9);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 1);
+      font-size: 0.9rem;
+    }
+
+    .contact-form h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.8rem;
+      color: #f9fafb;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      margin-bottom: 0.65rem;
+    }
+
+    label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.6rem;
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      background-color: rgba(15, 23, 42, 0.92);
+      color: #f9fafb;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #6b7280;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .form-row-inline {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .form-footnote {
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .form-submit {
+      margin-top: 0.85rem;
+    }
+
+    .btn-block {
+      width: 100%;
+      justify-content: center;
+    }
+
+    footer {
+      padding: 1.5rem 1.5rem 2rem;
+      background-color: #020617;
+      color: #9ca3af;
+      font-size: 0.78rem;
+      border-top: 1px solid rgba(15, 23, 42, 1);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+      justify-content: space-between;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-brand span.logo {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .footer-links a {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner,
+      .about-grid,
+      .social-inner,
+      .contact-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding-inline: 1.2rem;
+      }
+
+      .section,
+      .social-section,
+      .contact-section,
+      footer {
+        padding-inline: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="nav">
+        <div class="brand">
+          <div class="brand-mark">AJ</div>
+          <div class="brand-text">
+            <span>Allen Jackson Realty</span>
+            <span>Triad Homes & Land</span>
+          </div>
+        </div>
+        <button class="nav-toggle" type="button">Menu</button>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#social">Social</a>
+          <a href="#contact">Contact</a>
+          <a class="nav-cta" href="#contact">
+            <span class="icon">●</span>
+            <span>Schedule a consult</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero-inner">
+          <div>
+            <div class="eyebrow">
+              <span class="badge">Greensboro • Triad, NC</span>
+              <span>Residential • Land • New construction</span>
+            </div>
+            <h1>
+              Your next chapter
+              <span class="highlight">starts here.</span>
+            </h1>
+            <p class="hero-subtitle">
+              Allen Jackson helps buyers, sellers, and investors move with confidence across Greensboro and the greater Triad—pairing market expertise with a builder's eye for quality.
+            </p>
+            <div class="hero-meta">
+              <div class="hero-meta-item">
+                <span>Broker Associate</span>
+                <strong>RE/MAX Realty Consultants</strong>
+              </div>
+              <div class="hero-meta-item">
+                <span>Focus</span>
+                <strong>Homes • Land • Investment</strong>
+              </div>
+            </div>
+            <div class="hero-cta-row">
+              <a href="#contact" class="btn-primary">
+                <span class="icon">→</span>
+                <span>Request a strategy call</span>
+              </a>
+              <a href="#services" class="btn-secondary">
+                <span>Browse services</span>
+              </a>
+            </div>
+            <div class="social-proof">
+              <span class="label">Find Allen online</span>
+              <span>Instagram • LinkedIn • Link in bio hub</span>
+            </div>
+          </div>
+          <aside class="hero-card" aria-label="Agent highlight">
+            <div class="hero-card-header">
+              <div class="agent-avatar">A</div>
+              <div class="agent-meta">
+                <strong>Allen Jackson</strong>
+                <span class="tagline">Triad Realtor® | Homes & Land</span>
+                <span class="affiliation">RE/MAX Realty Consultants | Greensboro, NC</span>
+              </div>
+            </div>
+            <div class="hero-card-body">
+              Every transaction is treated like a long-term relationship, not a one-time sale—whether it is your first home, next home, or next investment.
+            </div>
+            <div class="hero-card-metrics">
+              <div class="metric">
+                <span class="label">Service area</span>
+                <span class="value">Greensboro • Triad</span>
+              </div>
+              <div class="metric">
+                <span class="label">Property types</span>
+                <span class="value">Residential • Land</span>
+              </div>
+              <div class="metric">
+                <span class="label">Brokerage</span>
+                <span class="value">RE/MAX Realty Consultants</span>
+              </div>
+            </div>
+            <div class="hero-card-footer">
+              <span class="note">Buying, selling, or just beginning to explore? Start with a quick conversation.</span>
+              <span class="badge-secondary">No-pressure consults</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="services">
+        <div class="section-inner">
+          <div class="section-header">
+            <div>
+              <h2>How Allen helps</h2>
+              <p>
+                Clear guidance, proactive communication, and a grounded approach to pricing and preparation—backed by the resources of RE/MAX Realty Consultants.
+              </p>
+            </div>
+            <div class="pill-row">
+              <span class="pill">Buyers</span>
+              <span class="pill">Sellers</span>
+              <span class="pill">Investors</span>
+              <span class="pill">Land & lots</span>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <article class="service-card">
+              <span class="service-label">For buyers</span>
+              <h3>Find the right home, not just the next listing</h3>
+              <p>
+                From first-time buyers to seasoned movers, Allen walks you through each step—financing conversations, neighborhood insights, home tours, offers, inspections, and closing.
+              </p>
+              <div class="service-meta">
+                <span class="area">Service area</span>
+                <span class="detail">Greensboro and surrounding Triad communities</span>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <span class="service-label">For sellers</span>
+              <h3>List with a clear plan and smart pricing</h3>
+              <p>
+                Strategic pricing, pre-list guidance, and strong marketing help position your property to attract serious buyers and make the process as smooth as possible.
+              </p>
+              <div class="service-meta">
+                <span class="area">Approach</span>
+                <span class="detail">Data-informed pricing & modern marketing</span>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <span class="service-label">For investors & land</span>
+              <h3>Land, lots, and long-term investment moves</h3>
+              <p>
+                Whether you are considering land, new construction, or a portfolio addition, Allen helps evaluate options with a practical eye toward future value.
+              </p>
+              <div class="service-meta">
+                <span class="area">Focus</span>
+                <span class="detail">Land, buildable lots, and investment property</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="highlight-banner">
+            <div>
+              <strong>Just starting to explore?</strong>
+              <span>Use the form below to share a bit about your goals—Allen will respond personally.</span>
+            </div>
+            <a href="#contact">Share your plans</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="section-inner about-grid">
+          <div class="about-copy">
+            <p>
+              <strong>Real estate is ultimately about people, not just property.</strong> Allen combines local market knowledge with clear, steady communication so clients always know what is next and what to expect.
+            </p>
+            <p>
+              Backed by the brand recognition and resources of RE/MAX Realty Consultants, Allen works across Greensboro and the greater Triad to help clients buy, sell, and invest with confidence.
+            </p>
+            <ul class="list-checks">
+              <li>Greensboro & Triad neighborhoods</li>
+              <li>Residential resale & new construction</li>
+              <li>Land and buildable lots</li>
+              <li>Investment-minded buyers and sellers</li>
+            </ul>
+          </div>
+          <aside class="about-panel" aria-label="Working with Allen">
+            <div class="about-panel-header">
+              <span>Working with Allen</span>
+              <span class="tag">Client-first process</span>
+            </div>
+            <div class="about-panel-highlight">
+              <strong>What to expect</strong>
+              <span>Thoughtful questions about your goals, transparent communication at every stage, and a focus on making decisions that feel right for you and your timeline.</span>
+            </div>
+            <p>
+              Every client situation is different, whether you are upsizing, downsizing, relocating, or investing. The process is designed to meet you where you are—no pressure, just clarity on next steps.
+            </p>
+            <div class="about-panel-footer">
+              <span class="badge-inline">Direct access, not a call center</span>
+              <span>Calls, text, email, and social DM welcome.</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="social-section" id="social">
+        <div class="social-inner">
+          <div class="social-copy">
+            <div class="section-header" style="margin-bottom: 1rem;">
+              <div>
+                <h2 style="color: #f9fafb;">Stay connected</h2>
+                <p style="color: #d1d5db;">
+                  See active listings, behind-the-scenes stories, client wins, and local highlights—then tap through to this site when you are ready for next steps.
+                </p>
+              </div>
+            </div>
+            <div class="handle-row">
+              <span>@allenjackson4_realty</span>
+              <span>Link in bio hub</span>
+              <span>RE/MAX Realty Consultants</span>
+            </div>
+            <div class="social-links">
+              <a class="social-link" href="https://www.instagram.com/allenjackson4_realty/" target="_blank" rel="noopener">
+                <div class="social-link-label">
+                  <strong>Instagram</strong>
+                  <span>Market snapshots, listings, and day-to-day real estate in the Triad</span>
+                </div>
+                <span class="icon">↗</span>
+              </a>
+              <a class="social-link" href="https://www.linkedin.com/in/allen-jackson-181273104" target="_blank" rel="noopener">
+                <div class="social-link-label">
+                  <strong>LinkedIn</strong>
+                  <span>Professional background, experience, and connections</span>
+                </div>
+                <span class="icon">↗</span>
+              </a>
+              <a class="social-link" href="#" target="_blank" rel="noopener">
+                <div class="social-link-label">
+                  <strong>Link in bio hub</strong>
+                  <span>All links in one place—listings, guides, and more</span>
+                </div>
+                <span class="icon">↗</span>
+              </a>
+            </div>
+            <p class="social-note">
+              Save this page so you can return here from any profile whenever you are ready to talk specifics.
+            </p>
+          </div>
+          <aside class="social-preview" aria-label="Content preview">
+            <div class="social-preview-header">
+              <span>Allen online</span>
+              <span>Triad homes & land</span>
+            </div>
+            <div class="social-preview-body">
+              <strong>“Is now a good time to move?”</strong>
+              <span>
+                The answer depends on your timeline, budget, and goals—not headlines. Connect with Allen for a quick, personalized look at your options in today's Triad market.
+              </span>
+            </div>
+            <div class="social-preview-footer">
+              <span>Tap from Instagram or LinkedIn → Land here → Share your goals</span>
+              <span>Built for quick decisions, not endless scrolling.</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <div class="contact-inner">
+          <div class="contact-copy">
+            <h2>Start the conversation</h2>
+            <p>
+              Share a few details about what you are considering—buying, selling, investing, or just exploring—and Allen will follow up directly to schedule a quick, no-pressure call.
+            </p>
+            <div class="contact-grid">
+              <div class="contact-item">
+                <span class="label">Brokerage</span>
+                <span class="value">RE/MAX Realty Consultants</span>
+              </div>
+              <div class="contact-item">
+                <span class="label">Location</span>
+                <span class="value">Greensboro, North Carolina</span>
+              </div>
+              <div class="contact-item">
+                <span class="label">Preferred contact</span>
+                <span class="value">Call, text, or email</span>
+              </div>
+              <div class="contact-item">
+                <span class="label">Service area</span>
+                <span class="value">Greensboro & greater Triad</span>
+              </div>
+            </div>
+          </div>
+          <form class="contact-form">
+            <h3>Quick intro form</h3>
+            <div class="form-row-inline">
+              <div class="form-row">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" placeholder="First and last name" />
+              </div>
+              <div class="form-row">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" />
+              </div>
+            </div>
+            <div class="form-row-inline">
+              <div class="form-row">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" placeholder="Best number" />
+              </div>
+              <div class="form-row">
+                <label for="preference">Contact preference</label>
+                <select id="preference" name="preference">
+                  <option value="">Select one</option>
+                  <option value="call">Call</option>
+                  <option value="text">Text</option>
+                  <option value="email">Email</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-inline">
+              <div class="form-row">
+                <label for="timeline">Timeline</label>
+                <select id="timeline" name="timeline">
+                  <option value="">Select an option</option>
+                  <option value="0-3">0–3 months</option>
+                  <option value="3-6">3–6 months</option>
+                  <option value="6-12">6–12 months</option>
+                  <option value="12+">12+ months / just exploring</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="interest">I'm interested in</label>
+                <select id="interest" name="interest">
+                  <option value="">Select one</option>
+                  <option value="buy">Buying</option>
+                  <option value="sell">Selling</option>
+                  <option value="invest">Investing</option>
+                  <option value="land">Land / lots</option>
+                  <option value="question">General questions</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="message">Share a bit about your plans</label>
+              <textarea id="message" name="message" placeholder="For example: planning to sell in the next few months, hoping to buy in a certain school district, curious about land, or just starting to explore."></textarea>
+            </div>
+            <div class="form-submit">
+              <button type="submit" class="btn-primary btn-block">
+                <span class="icon">→</span>
+                <span>Send to Allen</span>
+              </button>
+            </div>
+            <p class="form-footnote">
+              This form does not create an agency relationship. Agency forms and required disclosures will be provided as needed under North Carolina law.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo">AJ</span>
+          <span>Allen Jackson Realty &bull; RE/MAX Realty Consultants &bull; Greensboro, NC</span>
+        </div>
+        <div class="footer-links">
+          <a href="#top">Back to top</a>
+          <a href="#contact">Schedule a consult</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
